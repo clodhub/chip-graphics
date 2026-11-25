@@ -1,6 +1,6 @@
 {
   "name": "chip-graphics",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "title": "Chip graphics",
   "description": "Chip stacks for an amount in the application's denominations, and bets moving to the pot, for web, Apple and Android.",
   "facilities": [
@@ -54,7 +54,7 @@
       ],
       "scope": "required-local",
       "tools": {
-        "node": "26.5.0"
+        "node": "26.5"
       }
     },
     {
@@ -73,8 +73,8 @@
         "tests/apple/theme/ThemeTypes.swift"
       ],
       "tools": {
-        "python3": "3.12.8",
-        "swiftc": "6.4.2",
+        "python3": "3.12",
+        "swiftc": "6.4",
         "xcrun": "72"
       }
     },
@@ -90,18 +90,19 @@
         "tests/android/Main.kt"
       ],
       "tools": {
-        "python3": "3.12.8",
-        "kotlinc": "2.2.0",
-        "java": "26.0.1"
+        "java": "26.0",
+        "kotlinc": "2.2",
+        "python3": "3.12"
       }
     }
   ],
   "tools": {
-    "node": "26.5.0",
-    "python3": "3.12.8",
-    "swiftc": "6.4.2",
-    "kotlinc": "2.2.0",
-    "java": "26.0.1"
+    "node": "26.5",
+    "python3": "3.12",
+    "swiftc": "6.4",
+    "xcrun": "72",
+    "kotlinc": "2.2",
+    "java": "26.0"
   },
   "platforms": [
     "android",
@@ -117,7 +118,7 @@
     "scenarios": "A hand of 1,337 chips shows as one orange 1k chip, three black 100s, a green 25, two red 5s and two grey 1s; a call sends the caller's chips from their seat to the bet spot; at the end of a betting round every bet sweeps into the pot together; a winner's share flies from the pot to their stack; a game of tokens worth 100, 20, 5 and 1 shows blue 100 chips; a raise to everything is slower, larger and glows.",
     "updates": "Patch updates replace files only. The component keeps no data; removal deletes its files and the application's imports of them."
   },
-  "agentInstructions": "Select `ourapps-ae/chip-graphics`; connect `theme` to the theme component. Set `denominations` from the recipe's chips answer (starting chips and blinds decide which denominations are useful; always include 1) and leave `chipColours` at `casino` unless the user wants other colours.",
+  "agentInstructions": "Select `clodhub/chip-graphics`; connect `theme` to the theme component. Set `denominations` from the recipe's chips answer (starting chips and blinds decide which denominations are useful; always include 1) and leave `chipColours` at `casino` unless the user wants other colours.",
   "developerInstructions": "Choose denominations so a typical stack is a handful of chips (a stack over twelve becomes two). Pass spots from `table-layout` as fractions of the table to the flight functions. Keep `chip-model` the single source of truth; regenerate the Swift and Kotlin fixtures with `node tests/make-fixtures.ts` after any change.",
   "suitability": {
     "format": 1,
@@ -140,13 +141,13 @@
   "classes": [
     {
       "reference": {
-        "name": "ourapps-ae/chip-graphics-class",
+        "name": "clodhub/chip-graphics-class",
         "version": "1.1.0",
-        "digest": "cd818db855c062ec00f3ac7cb3c9cacd320ba8d70ce34d79533da09de8bd8aa9"
+        "digest": "4321daced08974e3e12ab86a4bb85b25164c10f6ed35a6338323588cea39551d"
       },
       "descriptor": {
         "format": 2,
-        "name": "ourapps-ae/chip-graphics-class",
+        "name": "clodhub/chip-graphics-class",
         "version": "1.1.0",
         "title": "Chip graphics",
         "summary": "Chip stacks in denominations and chips flying between bets and the pot",
@@ -210,7 +211,7 @@
           },
           {
             "path": "classes/chip-graphics-class/chip-graphics.json",
-            "digest": "50b4703b3f7c7e8021e6a4bf1106a77646fda5dd2e00404e8ff5946835335c66"
+            "digest": "2ee1ef538aaeb704c08d0edef5b77702dd75b6bb377c623e04c25e8ba886a443"
           },
           {
             "path": "classes/chip-graphics-class/runtime.mjs",
@@ -246,9 +247,9 @@
   ],
   "implements": [
     {
-      "name": "ourapps-ae/chip-graphics-class",
+      "name": "clodhub/chip-graphics-class",
       "version": "1.1.0",
-      "digest": "cd818db855c062ec00f3ac7cb3c9cacd320ba8d70ce34d79533da09de8bd8aa9"
+      "digest": "4321daced08974e3e12ab86a4bb85b25164c10f6ed35a6338323588cea39551d"
     }
   ],
   "upstream": [],
@@ -324,10 +325,10 @@
     "owners": [
       "Level N Ltd"
     ],
-    "contact": "https://github.com/ourapps-ae/chip-graphics/issues",
-    "repository": "https://github.com/ourapps-ae/chip-graphics",
+    "contact": "https://github.com/clodhub/chip-graphics/issues",
+    "repository": "https://github.com/clodhub/chip-graphics",
     "updates": {
-      "source": "https://github.com/ourapps-ae/chip-graphics/releases",
+      "source": "https://github.com/clodhub/chip-graphics/releases",
       "strategy": "manual"
     }
   },
