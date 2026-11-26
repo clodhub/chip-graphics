@@ -15,8 +15,8 @@ Reference revision: `19905b75dbea89fbfd424d67fe26c81aaed0e018`. Extracted from t
 
 ## Android
 
-- `implementation/android/src/main/java/ae/chips/ChipModel.kt` <- `android/app/src/main/java/app/ourapps/ourpoker/ui/Chips.kt:56-75` (`DENOMS`, `CHIP_FILL`, `CHIP_EDGE`, `breakdown`) and the flight rules at `Chips.kt:338-406, 416-417` (`ALL_IN_MS`, `FLY_MS`, the rise of a bet); as the Swift model.
-- `implementation/android/src/main/java/ae/chips/ChipViews.kt` <- `Chips.kt:77-107` (`ChipPile`) and the flight drawing of chips. Generalised as the Swift view; the value on the top chip is not drawn here either. Left behind: `Spots`, card flights, `Showdown`, `ChallengeLayout`, clocks (`Chips.kt:109-514`).
+- `implementation/android/src/main/java/com/clodhub/chips/ChipModel.kt` <- `android/app/src/main/java/app/ourapps/ourpoker/ui/Chips.kt:56-75` (`DENOMS`, `CHIP_FILL`, `CHIP_EDGE`, `breakdown`) and the flight rules at `Chips.kt:338-406, 416-417` (`ALL_IN_MS`, `FLY_MS`, the rise of a bet); as the Swift model.
+- `implementation/android/src/main/java/com/clodhub/chips/ChipViews.kt` <- `Chips.kt:77-107` (`ChipPile`) and the flight drawing of chips. Generalised as the Swift view; the value on the top chip is not drawn here either. Left behind: `Spots`, card flights, `Showdown`, `ChallengeLayout`, clocks (`Chips.kt:109-514`).
 
 ## Tests
 

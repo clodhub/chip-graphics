@@ -26,7 +26,7 @@ const CASINO: Record<number, ChipColour> = {
 // Used for denominations the palette has no colour for, in turn from the largest.
 const SPARE = ["#2f6fb0", "#b0752f", "#7a3f6e", "#2f9aa0", "#8c8c2f", "#a03f3f"];
 
-// Installer values are one word then space separated entries, because an aepm string setting is
+// Installer values are one word then space separated entries, because a clod string setting is
 // letters, digits, spaces and hyphens only. denominations: "casino 5000 1000 500 100 25 5 1" (the
 // first word names the set and is optional when the first character of the value is a digit, as in
 // code). chipColours: "casino" or "mine 1000-e07b2a 25-2e8b57" (denomination, hyphen, rrggbb).

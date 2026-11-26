@@ -7,19 +7,19 @@
   "focus": "component",
   "definitions": [
     {
-      "id": "clodhub.chip-graphics",
+      "id": "com.clodhub.chip-graphics",
       "name": "Chip graphics",
       "kind": "component",
       "status": "example",
-      "package": "clodhub/chip-graphics",
-      "version": "0.10.0",
+      "package": "pkg:clod/com.clodhub/chip-graphics",
+      "version": "0.11.0",
       "ports": [
         {
           "id": "theme",
           "name": "Theme",
           "direction": "input",
           "kind": "interface",
-          "type": "ae/theme",
+          "type": "com.clodhub/theme",
           "version": "1.0.0",
           "required": true,
           "cardinality": "one"
@@ -29,7 +29,7 @@
           "name": "Chip graphics",
           "direction": "output",
           "kind": "interface",
-          "type": "ae/chip-graphics",
+          "type": "com.clodhub/chip-graphics",
           "version": "1.0.0"
         }
       ],
@@ -64,7 +64,7 @@
           "name": "Chip graphics",
           "direction": "input",
           "kind": "interface",
-          "type": "ae/chip-graphics",
+          "type": "com.clodhub/chip-graphics",
           "version": "1.0.0",
           "required": true,
           "cardinality": "one"
@@ -74,7 +74,7 @@
           "name": "Theme",
           "direction": "output",
           "kind": "interface",
-          "type": "ae/theme",
+          "type": "com.clodhub/theme",
           "version": "1.0.0"
         }
       ],
@@ -85,7 +85,7 @@
     {
       "id": "component",
       "name": "Chip graphics",
-      "definition": "clodhub.chip-graphics",
+      "definition": "com.clodhub.chip-graphics",
       "configuration": {}
     },
     {

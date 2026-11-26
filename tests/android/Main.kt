@@ -1,4 +1,4 @@
-import ae.chips.*
+import com.clodhub.chips.*
 import kotlin.math.abs
 
 // Mirrors tests/apple/main.swift: breakdowns and layouts are compared with rows the TypeScript produced (Expected.kt).

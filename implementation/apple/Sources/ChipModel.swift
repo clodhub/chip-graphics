@@ -64,7 +64,7 @@ enum ChipModel {
     ]
     private static let spare = ["#2f6fb0", "#b0752f", "#7a3f6e", "#2f9aa0", "#8c8c2f", "#a03f3f"]
 
-    // Installer values are one word then space separated entries, because an aepm string setting is
+    // Installer values are one word then space separated entries, because a clod string setting is
     // letters, digits, spaces and hyphens only. "casino 5000 1000 500 100 25 5 1": the first word
     // names the set and is optional.
     static func parseDenominations(_ value: String) throws -> [Int] {

@@ -6,7 +6,7 @@
 Facilities: `chip-graphics` (Chip piles, denomination breakdown, bets and winnings in motion).
 
 ## User inputs
-`denominations`: the chip values, written as an optional name then whole numbers separated by spaces, always including 1 so every amount can be made: `casino 5000 1000 500 100 25 5 1` (default) or `tokens 100 20 5 1`. An aepm string setting may hold only letters, digits, spaces and hyphens, so the list cannot use commas; code may also pass an array. `chipColours`: the name of a colour set then optional `denomination-rrggbb` entries: `casino` (default) uses the casino colours, `mine 1000-e07b2a 25-2e8b57` overrides two; a denomination without an entry keeps its casino colour, or gets a spare colour if the casino set has none for it; ink is chosen to read on the disc. The amount label's border is the theme's primary colour.
+`denominations`: the chip values, written as an optional name then whole numbers separated by spaces, always including 1 so every amount can be made: `casino 5000 1000 500 100 25 5 1` (default) or `tokens 100 20 5 1`. A clod string setting may hold only letters, digits, spaces and hyphens, so the list cannot use commas; code may also pass an array. `chipColours`: the name of a colour set then optional `denomination-rrggbb` entries: `casino` (default) uses the casino colours, `mine 1000-e07b2a 25-2e8b57` overrides two; a denomination without an entry keeps its casino colour, or gets a spare colour if the casino set has none for it; ink is chosen to read on the disc. The amount label's border is the theme's primary colour.
 
 - `denominations` (string, label; optional; default `casino 5000 1000 500 100 25 5 1`)
 - `chipColours` (string, label; optional; default `casino`)
@@ -14,8 +14,8 @@ Facilities: `chip-graphics` (Chip piles, denomination breakdown, bets and winnin
 ## Artefacts and dependencies
 `component.json` maps every `implementation/` source into `components/chip-graphics/`:
 
-- `implementation/android/src/main/java/ae/chips/ChipModel.kt` -> `components/chip-graphics/android/src/main/java/ae/chips/ChipModel.kt`
-- `implementation/android/src/main/java/ae/chips/ChipViews.kt` -> `components/chip-graphics/android/src/main/java/ae/chips/ChipViews.kt`
+- `implementation/android/src/main/java/com/clodhub/chips/ChipModel.kt` -> `components/chip-graphics/android/src/main/java/com/clodhub/chips/ChipModel.kt`
+- `implementation/android/src/main/java/com/clodhub/chips/ChipViews.kt` -> `components/chip-graphics/android/src/main/java/com/clodhub/chips/ChipViews.kt`
 - `implementation/apple/Sources/ChipModel.swift` -> `components/chip-graphics/apple/Sources/ChipModel.swift`
 - `implementation/apple/Sources/ChipViews.swift` -> `components/chip-graphics/apple/Sources/ChipViews.swift`
 - `implementation/web/chip-model.ts` -> `components/chip-graphics/web/chip-model.ts`
@@ -26,10 +26,10 @@ Dependencies: none.
 `tools.lock.json` pins verification tools: node 26.5, python3 3.12, swiftc 6.4, xcrun 72, kotlinc 2.2, java 26.0. Licence wording remains deferred.
 
 ## Provided interfaces
-- `interfaces/chip-graphics.json` defines `chip-graphics` (ae/chip-graphics) version 1.0.0 as an OpenRPC 1.3.2 document: one method per web function, each description naming the Swift and Kotlin form, with the two installer settings (as string patterns), stacks, colours, pile layouts and flights as JSON Schema 2020-12 under `components.schemas`. Formatters, projectors, landing callbacks and DOM elements are described as host values, not serialised.
+- `interfaces/chip-graphics.json` defines `chip-graphics` (com.clodhub/chip-graphics) version 1.0.0 as an OpenRPC 1.3.2 document: one method per web function, each description naming the Swift and Kotlin form, with the two installer settings (as string patterns), stacks, colours, pile layouts and flights as JSON Schema 2020-12 under `components.schemas`. Formatters, projectors, landing callbacks and DOM elements are described as host values, not serialised.
 
 ## Required interfaces
-- `theme` (ae/theme) version 1.0.0, supplied by the recipe or application. Its interface document is a copy of the theme component's OpenRPC document; chip-graphics reads the theme's `--primary` CSS variable for the amount label (web) and `ThemeSet` colours (Swift, Kotlin); chip fills come from the `chipColours` setting.
+- `theme` (com.clodhub/theme) version 1.0.0, supplied by the recipe or application. Its interface document is a copy of the theme component's OpenRPC document; chip-graphics reads the theme's `--primary` CSS variable for the amount label (web) and `ThemeSet` colours (Swift, Kotlin); chip fills come from the `chipColours` setting.
 
 ## Integration
 Web: link `web/chips.css`; call `pileEl(amount, { settings: { denominations, chipColours }, size, label, format })`; plan motion with `sweepToPot`, `awardPot` and `betFlight` using spots from the `table-layout` component, and play it with `launchFlights(container, flights, { project })`, where `project` turns a spot (a fraction of the table) into pixels. Apple: compile `ChipModel.swift` anywhere and `ChipViews.swift` in UIKit targets with the theme's Swift files; `ChipStyle(denominations:chipColours:)` once near the root with `.chipStyle(...)`; use `ChipPile` and `ChipFlightLayer`. Android: add `ChipModel.kt` and `ChipViews.kt` to a Compose module with the theme's Kotlin files and provide `LocalChipStyle`. Seat positions, the pot spot, the decision of when to sweep and what the amounts mean are the application's.

@@ -209,7 +209,7 @@ test("a consumer sweeps stakes to the pot with another chip set", async () => {
 test("the OpenRPC interface describes the settings grammar, limits and the exported functions", async () => {
   const doc = JSON.parse(readFileSync(new URL("../interfaces/chip-graphics.json", import.meta.url), "utf8"));
   assert.equal(doc.openrpc, "1.3.2");
-  assert.deepEqual([doc.info.title, doc.info.version], ["ae/chip-graphics", "1.0.0"]);
+  assert.deepEqual([doc.info.title, doc.info.version], ["com.clodhub/chip-graphics", "1.0.0"]);
   const { DenominationsSetting, ChipColoursSetting, Limits, Flight } = doc.components.schemas;
   const denominations = new RegExp(DenominationsSetting.pattern);
   for (const good of ["casino 5000 1000 500 100 25 5 1", "tokens 100 20 5 1", "10 1"]) {

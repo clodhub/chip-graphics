@@ -1,14 +1,14 @@
 # Chip graphics instructions
 
 ## For the agent
-Select `clodhub/chip-graphics`; connect `theme` to the theme component. Set `denominations` from the recipe's chips answer (starting chips and blinds decide which denominations are useful; always include 1) and leave `chipColours` at `casino` unless the user wants other colours.
+Select `pkg:clod/com.clodhub/chip-graphics`; connect `theme` to the theme component. Set `denominations` from the recipe's chips answer (starting chips and blinds decide which denominations are useful; always include 1) and leave `chipColours` at `casino` unless the user wants other colours.
 
-- Select package `clodhub/chip-graphics` version `0.10.0`.
+- Select package `pkg:clod/com.clodhub/chip-graphics` version `0.11.0`.
 - Settings to configure:
   - `denominations` (string, label; optional; default `casino 5000 1000 500 100 25 5 1`)
   - `chipColours` (string, label; optional; default `casino`)
-- Connect the provided `chip-graphics` (ae/chip-graphics 1.0.0, OpenRPC 1.3.2 document `interfaces/chip-graphics.json`) to the consumer that needs it.
-- Supply `theme` (ae/theme 1.0.0) from the component that provides it.
+- Connect the provided `chip-graphics` (com.clodhub/chip-graphics 1.0.0, OpenRPC 1.3.2 document `interfaces/chip-graphics.json`) to the consumer that needs it.
+- Supply `theme` (com.clodhub/theme 1.0.0) from the component that provides it.
 - No accounts or keys are needed.
 
 ## For the developer
@@ -20,4 +20,4 @@ From the component directory:
 - `node --test tests/web.test.ts` (web, required-local; tools: node 26.5)
 - `python3 tests/native.py apple` (apple, platform; tools: python3 3.12, swiftc 6.4, xcrun 72)
 - `python3 tests/native.py android` (android, platform; tools: python3 3.12, kotlinc 2.2, java 26.0)
-- `python3 -m aepm review <digest> --store STORE --policy POLICY --trusted --allow-network` checks an archive fetched with `python3 -m aepm fetch clodhub/chip-graphics@VERSION --store STORE --from https://clodhub.com` and runs its suites.
+- `python3 -m clod review <digest> --store STORE --policy POLICY --trusted --allow-network` checks an archive fetched with `python3 -m clod fetch chip-graphics@VERSION --store STORE --from https://clodhub.com` and runs its suites.

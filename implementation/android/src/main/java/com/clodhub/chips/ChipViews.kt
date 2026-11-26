@@ -1,6 +1,6 @@
-package ae.chips
+package com.clodhub.chips
 
-import ae.theme.ThemeSet
+import com.clodhub.theme.ThemeSet
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
